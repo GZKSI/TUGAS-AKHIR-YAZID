@@ -11,11 +11,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
-  <!-- Checkbox tersembunyi untuk menu navigasi mobile (Pure CSS) -->
   <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Buka atau tutup menu navigasi">
-
-  <!-- HEADER & NAVIGASI -->
   <header class="site-header" id="beranda">
     <div class="container header-inner">
       <a href="#beranda" class="brand" aria-label="Beranda Pesona Mojokerto">
@@ -44,7 +40,6 @@
   </header>
 
   <main>
-    <!-- HERO SECTION -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-media">
         <img src="images/bajang-ratu.jpg" alt="Candi Gapura Bajang Ratu di Trowulan Mojokerto saat matahari terbit" class="hero-img">
@@ -82,8 +77,6 @@
         </dl>
       </div>
     </section>
-
-    <!-- DUA WAJAH MOJOKERTO: KOTA VS KABUPATEN -->
     <section class="section region-section" id="wilayah" aria-labelledby="wilayah-title">
       <div class="container">
         <div class="section-header">
@@ -95,7 +88,6 @@
         </div>
 
         <div class="region-grid">
-          <!-- Kartu Kota Mojokerto -->
           <article class="region-card region-kota">
             <div class="region-card-top">
               <span class="region-tag">Spirit of Mojopahit</span>
@@ -112,8 +104,6 @@
             </ul>
             <a href="#destinasi" class="region-link">Lihat destinasi Kota &rarr;</a>
           </article>
-
-          <!-- Kartu Kabupaten Mojokerto -->
           <article class="region-card region-kabupaten">
             <div class="region-card-top">
               <span class="region-tag">Bumi Majapahit</span>
@@ -134,7 +124,6 @@
       </div>
     </section>
 
-    <!-- DESTINASI UNGGULAN DENGAN FILTER PURE CSS -->
     <section class="section destinations-section" id="destinasi" aria-labelledby="destinasi-title">
       <div class="container">
         <div class="section-header">
@@ -143,7 +132,6 @@
           <p>Pilih kategori di bawah ini untuk menyaring destinasi berdasarkan wilayah dan minat perjalanan Anda.</p>
         </div>
 
-        <!-- Radio inputs tersembunyi untuk filter interaktif pure CSS -->
         <input type="radio" name="dest-filter" id="filter-all" class="filter-radio" checked>
         <input type="radio" name="dest-filter" id="filter-kota" class="filter-radio">
         <input type="radio" name="dest-filter" id="filter-sejarah" class="filter-radio">
@@ -157,7 +145,6 @@
         </div>
 
         <div class="dest-grid">
-          <!-- 1. Alun-Alun Wiraraja (Kota Mojokerto) -->
           <article class="dest-card cat-kota">
             <figure class="dest-media">
               <img src="images/alun-alun-1.jpg" alt="Alun-Alun Wiraraja Kota Mojokerto pada malam hari dengan tugu emas menjulang" class="img-alun" loading="lazy">
@@ -180,7 +167,6 @@
             </div>
           </article>
 
-          <!-- 2. Candi Tikus Trowulan (Sejarah Kab. Mojokerto) -->
           <article class="dest-card cat-sejarah">
             <figure class="dest-media">
               <img src="images/candi-tikus.jpg" alt="Candi Tikus peninggalan Kerajaan Majapahit di Trowulan Kabupaten Mojokerto" loading="lazy">
@@ -203,7 +189,6 @@
             </div>
           </article>
 
-          <!-- 3. Gunung Penanggungan & Trawas (Alam Kab. Mojokerto) -->
           <article class="dest-card cat-alam">
             <figure class="dest-media">
               <img src="images/penanggungan-1.jpg" alt="Pemandangan Gunung Penanggungan dari kawasan Trawas Kabupaten Mojokerto" loading="lazy">
@@ -226,7 +211,6 @@
             </div>
           </article>
 
-          <!-- 4. Masjid Agung Al-Fattah Kota Mojokerto (Kota Mojokerto) -->
           <article class="dest-card cat-kota">
             <figure class="dest-media">
               <img src="images/masjid-agung-kota.jpg" alt="Masjid Agung Al-Fattah di kawasan Alun-Alun Kota Mojokerto" loading="lazy">
@@ -249,7 +233,6 @@
             </div>
           </article>
 
-          <!-- 5. Patung Buddha Tidur Trowulan (Sejarah Kab. Mojokerto) -->
           <article class="dest-card cat-sejarah">
             <figure class="dest-media">
               <img src="images/buddha-tidur.jpg" alt="Patung Buddha Tidur berlapis emas di Maha Vihara Mojopahit Trowulan" loading="lazy">
@@ -271,8 +254,6 @@
               </div>
             </div>
           </article>
-
-          <!-- 6. Air Terjun Dlundung (Alam Kab. Mojokerto) -->
           <article class="dest-card cat-alam">
             <figure class="dest-media">
               <img src="images/dlundung-2.jpg" alt="Air Terjun Dlundung dengan aliran bertingkat di hutan pinus Trawas Mojokerto" loading="lazy">
@@ -297,8 +278,6 @@
         </div>
       </div>
     </section>
-
-    <!-- KULINER KHAS KOTA & KABUPATEN MOJOKERTO -->
     <section class="section culinary-section" id="kuliner" aria-labelledby="kuliner-title">
       <div class="container">
         <div class="section-header">
@@ -346,7 +325,6 @@
       </div>
     </section>
 
-    <!-- REKOMENDASI RUTE PERJALANAN (ITINERARY) -->
     <section class="section itinerary-section" id="itinerary" aria-labelledby="itinerary-title">
       <div class="container">
         <div class="section-header">
@@ -433,8 +411,6 @@
         </div>
       </div>
     </section>
-
-    <!-- PANDUAN PRAKTIS & FAQ (PURE HTML DETAILS/SUMMARY) -->
     <section class="section guide-section" id="panduan" aria-labelledby="panduan-title">
       <div class="container guide-layout">
         <div class="guide-intro">
@@ -483,7 +459,6 @@
       </div>
     </section>
 
-    <!-- FORMULIR RENCANA KUNJUNGAN -->
     <section class="section planner-section" id="rencana" aria-labelledby="rencana-title">
       <div class="container">
         <div class="planner-box">
@@ -535,7 +510,6 @@
 
             <button type="submit" class="btn btn-primary btn-block">Simpan Rencana Perjalanan</button>
 
-            <!-- Pesan konfirmasi Pure CSS menggunakan :target -->
             <div id="terkirim" class="form-feedback" role="status">
               Terima kasih! Rencana kunjungan Anda ke Kota &amp; Kabupaten Mojokerto telah dicatat. Selamat menikmati pesona Bumi Majapahit!
             </div>
@@ -545,7 +519,6 @@
     </section>
   </main>
 
-  <!-- FOOTER -->
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
