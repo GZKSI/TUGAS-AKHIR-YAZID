@@ -1,1244 +1,145 @@
-/* =========================================================
-   PESONA MOJOKERTO — PURE HTML5 & CSS3 TOURISM STYLESHEET
-   Palette terinspirasi Bata Merah Majapahit, Emas Surya,
-   dan Hijau Pegunungan Penanggungan–Welirang.
-   ========================================================= */
-
-:root {
-  --bg-cream: #FAF6F0;
-  --bg-sand: #F2EAE0;
-  --bg-surface: #FFFFFF;
-  --bg-dark: #1A1614;
-  --bg-forest: #1B3B2B;
-
-  --text-main: #221D1A;
-  --text-muted: #5E554E;
-  --text-light: #F7F2EB;
-
-  --brick: #B84A2E;
-  --brick-dark: #8F341D;
-  --gold: #D4A24E;
-  --gold-soft: #F3E5C8;
-  --emerald: #265941;
-  --emerald-soft: #E1EFE7;
-
-  --border-subtle: rgba(34, 29, 26, 0.1);
-  --shadow-sm: 0 4px 16px rgba(26, 22, 20, 0.06);
-  --shadow-md: 0 12px 32px rgba(26, 22, 20, 0.1);
-  --shadow-lg: 0 20px 48px rgba(26, 22, 20, 0.14);
-
-  --radius-sm: 8px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
-  --radius-pill: 999px;
-
-  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-
-  --container-max: 1180px;
-  --transition: 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* RESET & BASE */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 84px;
+* {
+    box-sizing: border-box;
 }
 
 body {
-  font-family: var(--font-sans);
-  color: var(--text-main);
-  background-color: var(--bg-cream);
-  line-height: 1.65;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    color: #333333;
+    background-color: #ffffff;
+    line-height: 1.6;
 }
 
 img {
-  display: block;
-  max-width: 100%;
-  height: auto;
+    max-width: 100%;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-ul,
-ol {
-  list-style: none;
-}
-
-.container {
-  width: min(100% - 2.5rem, var(--container-max));
-  margin-inline: auto;
-}
-
-.section {
-  padding-block: clamp(4rem, 7vw, 6.25rem);
-}
-
-.section-header {
-  max-width: 680px;
-  margin-bottom: clamp(2.25rem, 4vw, 3.25rem);
-}
-
-.section-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--brick);
-  margin-bottom: 0.75rem;
-}
-
-.section-eyebrow::before {
-  content: "";
-  width: 24px;
-  height: 2px;
-  background-color: var(--gold);
-  border-radius: 2px;
-}
-
-.section-header h2 {
-  font-family: var(--font-display);
-  font-size: clamp(1.9rem, 3.4vw, 2.75rem);
-  font-weight: 700;
-  line-height: 1.18;
-  color: var(--text-main);
-  margin-bottom: 0.9rem;
-}
-
-.section-header p {
-  font-size: 1.04rem;
-  color: var(--text-muted);
-}
-
-/* BUTTONS */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.88rem 1.75rem;
-  border-radius: var(--radius-pill);
-  font-weight: 600;
-  font-size: 0.95rem;
-  border: 2px solid transparent;
-  cursor: pointer;
-  transition: transform var(--transition), background-color var(--transition), border-color var(--transition), box-shadow var(--transition);
-}
-
-.btn-primary {
-  background-color: var(--brick);
-  color: #FFFFFF;
-  box-shadow: 0 8px 20px rgba(184, 74, 46, 0.28);
-}
-
-.btn-primary:hover,
-.btn-primary:focus-visible {
-  background-color: var(--brick-dark);
-  transform: translateY(-2px);
-  box-shadow: 0 12px 26px rgba(184, 74, 46, 0.36);
-}
-
-.btn-outline {
-  background-color: rgba(255, 255, 255, 0.12);
-  color: #FFFFFF;
-  border-color: rgba(255, 255, 255, 0.55);
-  backdrop-filter: blur(6px);
-}
-
-.btn-outline:hover,
-.btn-outline:focus-visible {
-  background-color: rgba(255, 255, 255, 0.24);
-  border-color: #FFFFFF;
-  transform: translateY(-2px);
-}
-
-.btn-block {
-  width: 100%;
-}
-
-/* =========================================================
-   HEADER & PURE CSS MOBILE NAVIGATION
-   ========================================================= */
-.nav-toggle {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background-color: rgba(250, 246, 240, 0.9);
-  backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-.header-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 76px;
-  gap: 1.5rem;
-}
-
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.brand-emblem {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, var(--brick), var(--gold));
-  color: #FFFFFF;
-  font-size: 1.25rem;
-  box-shadow: var(--shadow-sm);
-}
-
-.brand-text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.2;
-}
-
-.brand-text strong {
-  font-family: var(--font-display);
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--text-main);
-}
-
-.brand-text small {
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  color: var(--text-muted);
-}
-
-.main-nav {
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-}
-
-.main-nav a {
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: var(--text-main);
-  transition: color var(--transition);
-}
-
-.main-nav a:hover,
-.main-nav a:focus-visible {
-  color: var(--brick);
-}
-
-.main-nav .nav-cta {
-  padding: 0.58rem 1.25rem;
-  border-radius: var(--radius-pill);
-  background-color: var(--bg-forest);
-  color: #FFFFFF;
-}
-
-.main-nav .nav-cta:hover,
-.main-nav .nav-cta:focus-visible {
-  background-color: var(--brick);
-  color: #FFFFFF;
-}
-
-.nav-burger {
-  display: none;
-  flex-direction: column;
-  justify-content: center;
-  gap: 5px;
-  width: 42px;
-  height: 42px;
-  padding: 8px;
-  border-radius: 10px;
-  border: 1px solid var(--border-subtle);
-  cursor: pointer;
-}
-
-.nav-burger span {
-  display: block;
-  width: 100%;
-  height: 2px;
-  background-color: var(--text-main);
-  border-radius: 2px;
-  transition: transform 0.25s ease, opacity 0.25s ease;
-}
-
-/* =========================================================
-   HERO SECTION
-   ========================================================= */
-.hero {
-  position: relative;
-  min-height: clamp(580px, 84vh, 760px);
-  display: flex;
-  align-items: center;
-  padding-block: 4.5rem 3.5rem;
-  color: var(--text-light);
-  overflow: hidden;
-  background-color: var(--bg-dark);
-}
-
-.hero-media {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-}
-
-.hero-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 42%;
-  transform: scale(1.03);
-}
-
-.hero-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    115deg,
-    rgba(22, 17, 14, 0.88) 0%,
-    rgba(27, 36, 28, 0.72) 52%,
-    rgba(22, 17, 14, 0.45) 100%
-  );
-}
-
-.hero-content {
-  position: relative;
-  z-index: 1;
-  max-width: 820px;
-}
-
-.hero-badge {
-  display: inline-block;
-  padding: 0.4rem 1rem;
-  border-radius: var(--radius-pill);
-  background-color: rgba(212, 162, 78, 0.2);
-  border: 1px solid rgba(212, 162, 78, 0.55);
-  color: #F6D89C;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  margin-bottom: 1.25rem;
-}
-
-.hero-content h1 {
-  font-family: var(--font-display);
-  font-size: clamp(2.4rem, 5.2vw, 4.1rem);
-  font-weight: 800;
-  line-height: 1.12;
-  margin-bottom: 1.25rem;
-  letter-spacing: -0.01em;
-}
-
-.hero-content h1 em {
-  font-style: italic;
-  color: #F2C97D;
-}
-
-.hero-lead {
-  font-size: clamp(1rem, 1.45vw, 1.16rem);
-  color: rgba(247, 242, 235, 0.9);
-  max-width: 650px;
-  margin-bottom: 2rem;
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin-bottom: 3rem;
-}
-
-.hero-stats {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1rem;
-  padding: 1.25rem 1.5rem;
-  background-color: rgba(20, 17, 15, 0.65);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: var(--radius-md);
-}
-
-.stat-item dt {
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: #E3BE7B;
-  margin-bottom: 0.2rem;
-}
-
-.stat-item dd {
-  font-weight: 700;
-  font-size: 0.96rem;
-  color: #FFFFFF;
-}
-
-/* =========================================================
-   DUA WILAYAH: KOTA & KABUPATEN MOJOKERTO
-   ========================================================= */
-.region-section {
-  background-color: var(--bg-sand);
-}
-
-.region-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2rem;
-}
-
-.region-card {
-  display: flex;
-  flex-direction: column;
-  background-color: var(--bg-surface);
-  border-radius: var(--radius-lg);
-  padding: clamp(1.75rem, 3vw, 2.5rem);
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-sm);
-  position: relative;
-  overflow: hidden;
-  transition: transform var(--transition), box-shadow var(--transition);
-}
-
-.region-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 6px;
-}
-
-.region-kota::before {
-  background: linear-gradient(90deg, var(--brick), var(--gold));
-}
-
-.region-kabupaten::before {
-  background: linear-gradient(90deg, var(--bg-forest), var(--gold));
-}
-
-.region-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-md);
-}
-
-.region-tag {
-  display: inline-block;
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  padding: 0.32rem 0.75rem;
-  border-radius: var(--radius-pill);
-  margin-bottom: 0.85rem;
-}
-
-.region-kota .region-tag {
-  background-color: rgba(184, 74, 46, 0.12);
-  color: var(--brick-dark);
-}
-
-.region-kabupaten .region-tag {
-  background-color: var(--emerald-soft);
-  color: var(--bg-forest);
-}
-
-.region-card h3 {
-  font-family: var(--font-display);
-  font-size: 1.75rem;
-  margin-bottom: 0.85rem;
-}
-
-.region-desc {
-  color: var(--text-muted);
-  margin-bottom: 1.4rem;
-}
-
-.region-highlights {
-  display: grid;
-  gap: 0.75rem;
-  margin-bottom: 1.75rem;
-}
-
-.region-highlights li {
-  position: relative;
-  padding-left: 1.35rem;
-  font-size: 0.94rem;
-  color: var(--text-main);
-}
-
-.region-highlights li::before {
-  content: "◆";
-  position: absolute;
-  left: 0;
-  top: 0.08rem;
-  font-size: 0.7rem;
-  color: var(--gold);
-}
-
-.region-link {
-  margin-top: auto;
-  font-weight: 700;
-  font-size: 0.95rem;
-  color: var(--brick);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-}
-
-.region-link:hover {
-  text-decoration: underline;
-}
-
-/* =========================================================
-   DESTINASI & FILTER PURE CSS
-   ========================================================= */
-.filter-radio {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.filter-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-bottom: 2.25rem;
-}
-
-.filter-tab {
-  padding: 0.65rem 1.3rem;
-  border-radius: var(--radius-pill);
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  cursor: pointer;
-  transition: all var(--transition);
-  user-select: none;
-}
-
-.filter-tab:hover {
-  border-color: var(--brick);
-  color: var(--brick);
-}
-
-/* Active tab styling */
-#filter-all:checked ~ .filter-tabs .tab-all,
-#filter-kota:checked ~ .filter-tabs .tab-kota,
-#filter-sejarah:checked ~ .filter-tabs .tab-sejarah,
-#filter-alam:checked ~ .filter-tabs .tab-alam {
-  background-color: var(--brick);
-  border-color: var(--brick);
-  color: #FFFFFF;
-  box-shadow: 0 6px 16px rgba(184, 74, 46, 0.25);
-}
-
-/* Pure CSS card filtering */
-#filter-kota:checked ~ .dest-grid .dest-card:not(.cat-kota),
-#filter-sejarah:checked ~ .dest-grid .dest-card:not(.cat-sejarah),
-#filter-alam:checked ~ .dest-grid .dest-card:not(.cat-alam) {
-  display: none;
-}
-
-.dest-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.75rem;
-}
-
-.dest-card {
-  display: flex;
-  flex-direction: column;
-  background-color: var(--bg-surface);
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-sm);
-  transition: transform var(--transition), box-shadow var(--transition);
-}
-
-.dest-card:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--shadow-lg);
-}
-
-.dest-media {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  background-color: var(--bg-sand);
-}
-
-.dest-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.55s ease;
-}
-
-.dest-media img.img-alun {
-  object-position: center 55%;
-}
-
-.dest-card:hover .dest-media img {
-  transform: scale(1.06);
-}
-
-.dest-badge {
-  position: absolute;
-  top: 0.9rem;
-  left: 0.9rem;
-  padding: 0.34rem 0.85rem;
-  border-radius: var(--radius-pill);
-  font-size: 0.74rem;
-  font-weight: 700;
-  color: #FFFFFF;
-  backdrop-filter: blur(6px);
-}
-
-.badge-kota {
-  background-color: rgba(184, 74, 46, 0.9);
-}
-
-.badge-kab {
-  background-color: rgba(27, 59, 43, 0.9);
-}
-
-.dest-body {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  padding: 1.45rem;
-}
-
-.dest-meta {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--brick);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  margin-bottom: 0.45rem;
-}
-
-.dest-body h3 {
-  font-family: var(--font-display);
-  font-size: 1.35rem;
-  line-height: 1.25;
-  margin-bottom: 0.6rem;
-}
-
-.dest-body p {
-  font-size: 0.93rem;
-  color: var(--text-muted);
-  margin-bottom: 1.25rem;
-}
-
-.dest-footer {
-  margin-top: auto;
-  padding-top: 0.95rem;
-  border-top: 1px solid var(--border-subtle);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 0.86rem;
-}
-
-.dest-info {
-  color: var(--text-muted);
-  font-weight: 500;
-}
-
-.dest-price {
-  font-weight: 700;
-  color: var(--bg-forest);
-  background-color: var(--emerald-soft);
-  padding: 0.25rem 0.7rem;
-  border-radius: var(--radius-pill);
-}
-
-/* =========================================================
-   KULINER KHAS
-   ========================================================= */
-.culinary-section {
-  background-color: var(--bg-forest);
-  color: var(--text-light);
-}
-
-.culinary-section .section-eyebrow {
-  color: #F2C97D;
-}
-
-.culinary-section .section-header h2 {
-  color: #FFFFFF;
-}
-
-.culinary-section .section-header p {
-  color: rgba(247, 242, 235, 0.8);
-}
-
-.culinary-showcase {
-  display: grid;
-  gap: 2rem;
-}
-
-.culinary-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.4rem;
-}
-
-.culinary-feature-photo {
-  position: relative;
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background-color: rgba(0, 0, 0, 0.25);
-}
-
-.culinary-feature-photo img {
-  width: 100%;
-  height: clamp(220px, 28vw, 320px);
-  object-fit: cover;
-}
-
-.culinary-feature-photo figcaption {
-  padding: 0.9rem 1.25rem;
-  font-size: 0.88rem;
-  color: rgba(247, 242, 235, 0.88);
-  background-color: rgba(15, 34, 24, 0.85);
-}
-
-.culinary-card {
-  display: flex;
-  flex-direction: column;
-  padding: 1.6rem;
-  border-radius: var(--radius-md);
-  background-color: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  transition: background-color var(--transition), transform var(--transition);
-}
-
-.culinary-card:hover {
-  background-color: rgba(255, 255, 255, 0.1);
-  transform: translateY(-4px);
-}
-
-.culinary-origin {
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #F2C97D;
-  margin-bottom: 0.65rem;
-}
-
-.culinary-card h3 {
-  font-family: var(--font-display);
-  font-size: 1.28rem;
-  color: #FFFFFF;
-  margin-bottom: 0.65rem;
-}
-
-.culinary-card p {
-  font-size: 0.92rem;
-  color: rgba(247, 242, 235, 0.84);
-  margin-bottom: 1.25rem;
-}
-
-.culinary-spot {
-  margin-top: auto;
-  padding-top: 0.85rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
-  font-size: 0.82rem;
-  color: #E3BE7B;
-  font-weight: 600;
-}
-
-/* =========================================================
-   ITINERARY / RUTE PERJALANAN
-   ========================================================= */
-.itinerary-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.75rem;
-}
-
-.itinerary-card {
-  background-color: var(--bg-surface);
-  border-radius: var(--radius-md);
-  padding: 1.9rem;
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-sm);
-}
-
-.itinerary-featured {
-  border-color: var(--gold);
-  box-shadow: var(--shadow-md);
-  background: linear-gradient(180deg, #FFFDF9 0%, #FAF2E6 100%);
-}
-
-.itinerary-duration {
-  display: inline-block;
-  font-size: 0.76rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--brick);
-  margin-bottom: 0.4rem;
-}
-
-.itinerary-head h3 {
-  font-family: var(--font-display);
-  font-size: 1.42rem;
-  padding-bottom: 1rem;
-  margin-bottom: 1.25rem;
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-.timeline {
-  display: grid;
-  gap: 1.1rem;
-  position: relative;
-  padding-left: 1.25rem;
-}
-
-.timeline::before {
-  content: "";
-  position: absolute;
-  left: 4px;
-  top: 6px;
-  bottom: 6px;
-  width: 2px;
-  background-color: rgba(184, 74, 46, 0.22);
-}
-
-.timeline li {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-}
-
-.timeline li::before {
-  content: "";
-  position: absolute;
-  left: -1.25rem;
-  top: 0.42rem;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background-color: var(--brick);
-  border: 2px solid var(--bg-surface);
-}
-
-.timeline li strong {
-  font-size: 0.92rem;
-  color: var(--text-main);
-}
-
-.timeline li span {
-  font-size: 0.88rem;
-  color: var(--text-muted);
-}
-
-/* =========================================================
-   PANDUAN PRAKTIS & FAQ (<details> PURE HTML)
-   ========================================================= */
-.guide-section {
-  background-color: var(--bg-sand);
-}
-
-.guide-layout {
-  display: grid;
-  grid-template-columns: 1fr 1.15fr;
-  gap: clamp(2rem, 4vw, 3.5rem);
-  align-items: start;
-}
-
-.guide-intro h2 {
-  font-family: var(--font-display);
-  font-size: clamp(1.85rem, 3vw, 2.45rem);
-  line-height: 1.2;
-  margin-bottom: 0.9rem;
-}
-
-.guide-intro p {
-  color: var(--text-muted);
-  margin-bottom: 1.65rem;
-}
-
-.access-cards {
-  display: grid;
-  gap: 0.95rem;
-}
-
-.access-item {
-  background-color: var(--bg-surface);
-  padding: 1.05rem 1.25rem;
-  border-radius: var(--radius-sm);
-  border-left: 4px solid var(--brick);
-  box-shadow: var(--shadow-sm);
-}
-
-.access-item strong {
-  display: block;
-  font-size: 0.95rem;
-  margin-bottom: 0.2rem;
-}
-
-.access-item span {
-  font-size: 0.89rem;
-  color: var(--text-muted);
-}
-
-.faq-list {
-  display: grid;
-  gap: 0.95rem;
-}
-
-.faq-list details {
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 1.2rem 1.4rem;
-  box-shadow: var(--shadow-sm);
-}
-
-.faq-list summary {
-  font-weight: 700;
-  font-size: 1rem;
-  cursor: pointer;
-  list-style: none;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.faq-list summary::-webkit-details-marker {
-  display: none;
-}
-
-.faq-list summary::after {
-  content: "+";
-  font-size: 1.35rem;
-  font-weight: 500;
-  color: var(--brick);
-  line-height: 1;
-  transition: transform 0.25s ease;
-}
-
-.faq-list details[open] summary::after {
-  content: "−";
-}
-
-.faq-list details p {
-  margin-top: 0.85rem;
-  padding-top: 0.85rem;
-  border-top: 1px solid var(--border-subtle);
-  font-size: 0.94rem;
-  color: var(--text-muted);
-}
-
-/* =========================================================
-   FORMULIR RENCANA KUNJUNGAN
-   ========================================================= */
-.planner-box {
-  display: grid;
-  grid-template-columns: 1fr 1.15fr;
-  gap: clamp(2rem, 4vw, 3.5rem);
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  padding: clamp(1.85rem, 4vw, 3.25rem);
-  box-shadow: var(--shadow-md);
-}
-
-.planner-copy h2 {
-  font-family: var(--font-display);
-  font-size: clamp(1.8rem, 3vw, 2.35rem);
-  line-height: 1.2;
-  margin-bottom: 0.9rem;
-}
-
-.planner-copy p {
-  color: var(--text-muted);
-  margin-bottom: 1.4rem;
-}
-
-.planner-notes {
-  display: grid;
-  gap: 0.65rem;
-}
-
-.planner-notes li {
-  position: relative;
-  padding-left: 1.5rem;
-  font-size: 0.94rem;
-  font-weight: 500;
-}
-
-.planner-notes li::before {
-  content: "✓";
-  position: absolute;
-  left: 0;
-  color: var(--emerald);
-  font-weight: 800;
-}
-
-.planner-form {
-  display: grid;
-  gap: 1.1rem;
-}
-
-.form-row {
-  display: grid;
-  gap: 0.4rem;
-}
-
-.form-row-split {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-}
-
-.planner-form label {
-  font-size: 0.86rem;
-  font-weight: 700;
-  color: var(--text-main);
-}
-
-.planner-form input,
-.planner-form select,
-.planner-form textarea {
-  width: 100%;
-  padding: 0.8rem 1rem;
-  font-family: inherit;
-  font-size: 0.95rem;
-  color: var(--text-main);
-  background-color: var(--bg-cream);
-  border: 1px solid rgba(34, 29, 26, 0.18);
-  border-radius: var(--radius-sm);
-  transition: border-color var(--transition), box-shadow var(--transition), background-color var(--transition);
-}
-
-.planner-form input:focus,
-.planner-form select:focus,
-.planner-form textarea:focus {
-  outline: none;
-  background-color: #FFFFFF;
-  border-color: var(--brick);
-  box-shadow: 0 0 0 3px rgba(184, 74, 46, 0.14);
-}
-
-.form-feedback {
-  display: none;
-  padding: 0.95rem 1.15rem;
-  border-radius: var(--radius-sm);
-  background-color: var(--emerald-soft);
-  color: var(--bg-forest);
-  border: 1px solid rgba(38, 89, 65, 0.28);
-  font-size: 0.92rem;
-  font-weight: 600;
-}
-
-.form-feedback:target {
-  display: block;
-}
-
-/* =========================================================
-   FOOTER
-   ========================================================= */
-.site-footer {
-  background-color: var(--bg-dark);
-  color: rgba(247, 242, 235, 0.82);
-  padding-top: 4rem;
-  padding-bottom: 2rem;
-}
-
-.footer-grid {
-  display: grid;
-  grid-template-columns: 1.6fr 1fr 1fr 1fr;
-  gap: 2.25rem;
-  padding-bottom: 3rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-.footer-logo .brand-text strong {
-  color: #FFFFFF;
-}
-
-.footer-logo .brand-text small {
-  color: rgba(247, 242, 235, 0.65);
-}
-
-.footer-brand p {
-  margin-top: 1rem;
-  font-size: 0.92rem;
-  max-width: 340px;
-  color: rgba(247, 242, 235, 0.72);
-}
-
-.footer-col h4 {
-  font-family: var(--font-display);
-  font-size: 1.08rem;
-  color: #FFFFFF;
-  margin-bottom: 1rem;
-}
-
-.footer-col ul {
-  display: grid;
-  gap: 0.55rem;
-}
-
-.footer-col a {
-  font-size: 0.9rem;
-  color: rgba(247, 242, 235, 0.74);
-  transition: color var(--transition);
-}
-
-.footer-col a:hover {
-  color: #F2C97D;
-}
-
-.footer-bottom {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding-top: 1.75rem;
-  font-size: 0.86rem;
-  color: rgba(247, 242, 235, 0.62);
-}
-
-.back-to-top {
-  font-weight: 600;
-  color: #F2C97D;
-}
-
-.back-to-top:hover {
-  text-decoration: underline;
-}
-
-/* =========================================================
-   RESPONSIVE BREAKPOINTS
-   ========================================================= */
-@media (max-width: 1024px) {
-  .dest-grid,
-  .itinerary-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .culinary-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .footer-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 820px) {
-  .nav-burger {
-    display: flex;
-  }
-
-  .main-nav {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.25rem;
-    padding: 1rem 1.25rem 1.5rem;
-    background-color: var(--bg-cream);
-    border-bottom: 1px solid var(--border-subtle);
-    box-shadow: var(--shadow-md);
-    display: none;
-  }
-
-  .main-nav a {
-    padding: 0.7rem 0.5rem;
-    border-bottom: 1px solid rgba(34, 29, 26, 0.06);
-  }
-
-  .main-nav .nav-cta {
-    margin-top: 0.6rem;
+.header {
+    background-color: #a0432a;
+    color: white;
     text-align: center;
-  }
-
-  /* Toggle menu saat checkbox dicentang */
-  .nav-toggle:checked ~ .site-header .main-nav {
-    display: flex;
-  }
-
-  .nav-toggle:checked ~ .site-header .nav-burger span:nth-child(1) {
-    transform: translateY(7px) rotate(45deg);
-  }
-
-  .nav-toggle:checked ~ .site-header .nav-burger span:nth-child(2) {
-    opacity: 0;
-  }
-
-  .nav-toggle:checked ~ .site-header .nav-burger span:nth-child(3) {
-    transform: translateY(-7px) rotate(-45deg);
-  }
-
-  .hero-stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .region-grid,
-  .guide-layout,
-  .planner-box {
-    grid-template-columns: 1fr;
-  }
+    padding: 10px;
 }
 
-@media (max-width: 600px) {
-  .dest-grid,
-  .culinary-grid,
-  .itinerary-grid,
-  .form-row-split,
-  .footer-grid {
-    grid-template-columns: 1fr;
-  }
+.menu {
+    list-style: none;
+    padding: 0;
+}
 
-  .hero-actions .btn {
+.menu li {
+    display: inline-block;
+    margin: 0 8px;
+}
+
+.menu a {
+    color: white;
+    text-decoration: none;
+}
+
+.menu a:hover {
+    color: yellow;
+}
+
+.banner {
+    background-color: #2f5d45;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.banner img {
+    width: 800px;
+    border-radius: 10px;
+}
+
+.bagian {
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.krem {
+    background-color: #f5f0e6;
+}
+
+.baris {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.kotak {
+    width: 300px;
+    margin: 10px;
+    padding: 15px;
+    background-color: white;
+    border: 1px solid #cccccc;
+    border-radius: 10px;
+}
+
+.kotak img {
     width: 100%;
-  }
+    height: 180px;
+    object-fit: cover;
+}
+
+ul {
+    text-align: left;
+    max-width: 600px;
+    margin: 10px auto;
+}
+
+.header ul {
+    text-align: center;
+}
+
+.foto-besar {
+    width: 600px;
+    border-radius: 10px;
+}
+
+table {
+    width: 100%;
+    max-width: 600px;
+    margin: auto;
+    border-collapse: collapse;
+    background-color: white;
+}
+
+th, td {
+    border: 1px solid #999999;
+    padding: 8px;
+    text-align: left;
+}
+
+th {
+    background-color: #2f5d45;
+    color: white;
+}
+
+form {
+    max-width: 400px;
+    margin: auto;
+    text-align: left;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 10px;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background-color: #a0432a;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.footer {
+    background-color: #333333;
+    color: white;
+    text-align: center;
+    padding: 10px;
 }
